@@ -1,0 +1,27 @@
+name: Voice AI Quality CI Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  voice-ai-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run all 7-day Voice AI labs & release gate
+        run: |
+          chmod +x run_all.sh
+          ./run_all.sh
+      - name: Upload Voice AI Gate Reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voice-gate-reports
+          path: |
+            voice-gate-report.json
+            voice-gate-report.md

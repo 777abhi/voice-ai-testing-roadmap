@@ -1,0 +1,15 @@
+{
+  "name": "voice-ai-testing-roadmap",
+  "private": true,
+  "scripts": {
+    "test": "./run_all.sh",
+    "test:day1": "PYTHONPATH=. python3 -m unittest discover -s day-1-asr-wer-entities",
+    "test:day2": "PYTHONPATH=. python3 -m unittest discover -s day-2-accent-noise-snr",
+    "test:day3": "PYTHONPATH=. python3 -m unittest discover -s day-3-vad-endpointing",
+    "test:day4": "PYTHONPATH=. python3 -m unittest discover -s day-4-barge-in-duplex",
+    "test:day5": "PYTHONPATH=. python3 -m unittest discover -s day-5-latency-webrtc-jitter",
+    "test:day6": "PYTHONPATH=. python3 -m unittest discover -s day-6-audio-safety-pii",
+    "test:day7": "PYTHONPATH=. python3 -m unittest discover -s day-7-voice-ci-gate && python3 day-7-voice-ci-gate/gate.py",
+    "gate": "python3 day-7-voice-ci-gate/gate.py"
+  }
+}
